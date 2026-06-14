@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Oni Kawsar 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#E8829A;--peach:#F5A97F;--gold:#D4A843;--lavender:#C4A8E8;
+  --cream:#FEF6EE;--blush:#FAE0E8;--text:#5C2D3A;--muted:#A07080;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0a0008;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#fff;
+}
+
+/* ── CANVAS LAYERS ── */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+#particle-canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:10;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:40px 20px;
+}
+
+/* Stars shimmer */
+.stars-wrap{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+/* Avatar */
+.avatar-ring{
+  position:relative;width:180px;height:180px;margin:0 auto 32px;
+  animation:floatAvatar 4s ease-in-out infinite;
+}
+@keyframes floatAvatar{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.ring-glow{
+  position:absolute;inset:-6px;
+  border-radius:50%;
+  background:conic-gradient(var(--rose),var(--peach),var(--gold),var(--lavender),var(--rose));
+  animation:spinRing 3s linear infinite;
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.ring-inner{
+  position:absolute;inset:6px;
+  border-radius:50%;
+  background:#1a0018;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+/* Cute illustrated girl SVG */
+.avatar-svg{width:100%;height:100%}
+
+/* Name */
+.hero-tag{
+  font-size:12px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+  animation:fadeUp 1s 0.3s both;
+}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(40px,9vw,80px);
+  font-weight:700;
+  background:linear-gradient(135deg,#fff 0%,var(--peach) 40%,var(--rose) 70%,var(--lavender) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.1;margin-bottom:8px;
+  animation:fadeUp 1s 0.5s both;
+}
+.hero-date{
+  font-size:18px;font-weight:300;
+  color:rgba(255,255,255,0.6);
+  margin-bottom:36px;
+  animation:fadeUp 1s 0.7s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Pill badges */
+.badges{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;animation:fadeUp 1s 0.9s both}
+.badge{
+  padding:8px 20px;border-radius:50px;font-size:13px;font-weight:600;
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.08);
+  animation:pulseBadge 2s ease-in-out infinite;
+}
+.badge:nth-child(2){animation-delay:0.3s}.badge:nth-child(3){animation-delay:0.6s}
+@keyframes pulseBadge{0%,100%{box-shadow:0 0 0 0 rgba(232,130,154,0)}50%{box-shadow:0 0 18px 4px rgba(232,130,154,0.3)}}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.3);font-size:11px;letter-spacing:2px;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,0.4),transparent)}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:10;padding:80px 20px;max-width:900px;margin:0 auto}
+
+.section-eyebrow{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;text-align:center;
+}
+
+/* ── CARDS GRID ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;padding:28px 24px;
+  backdrop-filter:blur(12px);
+  transition:transform 0.35s cubic-bezier(.34,1.56,.64,1),box-shadow 0.35s;
+  opacity:0;transform:translateY(40px);
+}
+.card.visible{opacity:1;transform:translateY(0);transition:opacity 0.6s ease,transform 0.6s cubic-bezier(.34,1.56,.64,1),box-shadow 0.35s}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 60px rgba(232,130,154,0.25)}
+.card-emoji{font-size:36px;margin-bottom:14px;display:block;animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.card-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;color:#fff}
+.card-text{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.55)}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding:0 0 0 36px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--rose),var(--lavender))}
+.tl-item{
+  position:relative;margin-bottom:40px;
+  opacity:0;transform:translateX(-30px);
+  transition:opacity 0.6s ease,transform 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-dot{
+  position:absolute;left:-30px;top:6px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--rose);border:3px solid #1a0018;
+  box-shadow:0 0 12px var(--rose);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 8px var(--rose)}50%{box-shadow:0 0 20px var(--rose),0 0 40px rgba(232,130,154,0.3)}}
+.tl-year{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.tl-title{font-family:'Playfair Display',serif;font-size:19px;color:#fff;margin-bottom:6px}
+.tl-desc{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7}
+
+/* ── WISH ORBS ── */
+.orbs{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.orb{
+  padding:14px 26px;border-radius:50px;
+  font-size:14px;font-weight:600;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  cursor:default;
+  opacity:0;transform:scale(0.7);
+  transition:opacity 0.5s ease,transform 0.5s cubic-bezier(.34,1.56,.64,1),box-shadow 0.3s;
+}
+.orb.visible{opacity:1;transform:scale(1)}
+.orb:hover{transform:scale(1.08);box-shadow:0 8px 30px rgba(232,130,154,0.3)}
+
+/* ── BIG QUOTE ── */
+.big-quote{
+  text-align:center;padding:60px 20px;
+  position:relative;z-index:10;
+}
+.quote-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,4vw,38px);
+  font-style:italic;
+  line-height:1.5;
+  background:linear-gradient(135deg,var(--peach),var(--rose),var(--lavender));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  max-width:700px;margin:0 auto 20px;
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.8s ease,transform 0.8s ease;
+}
+.quote-text.visible{opacity:1;transform:translateY(0)}
+.quote-from{font-size:13px;color:rgba(255,255,255,0.4);letter-spacing:2px}
+
+/* ── CONFETTI BTN ── */
+.cta-wrap{text-align:center;padding:20px 0 80px;position:relative;z-index:10}
+.cta-btn{
+  position:relative;
+  padding:18px 54px;border-radius:60px;border:none;
+  font-size:16px;font-family:'Poppins',sans-serif;font-weight:600;
+  cursor:pointer;overflow:hidden;
+  background:linear-gradient(135deg,var(--rose),var(--peach),var(--gold));
+  color:#fff;
+  box-shadow:0 8px 40px rgba(232,130,154,0.5);
+  transition:transform 0.2s,box-shadow 0.2s;
+  letter-spacing:1px;
+}
+.cta-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.3),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.cta-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 50px rgba(232,130,154,0.65)}
+.cta-btn:hover::before{opacity:1}
+.cta-btn:active{transform:scale(0.97)}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:28px;
+  position:relative;z-index:10;
+  border-top:1px solid rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.3);font-size:13px;
+}
+
+/* ── FIREWORK CANVAS ── */
+#fw-canvas{position:fixed;inset:0;z-index:999;pointer-events:none}
+
+/* ── HEART BURST ── */
+.heart-float{
+  position:fixed;z-index:998;pointer-events:none;
+  font-size:24px;animation:heartRise 2.5s ease-out forwards;
+}
+@keyframes heartRise{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-200px) scale(0.5)}}
+
+@media(max-width:600px){
+  .cards{grid-template-columns:1fr}
+  .orbs .orb{font-size:13px;padding:12px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- Background canvases -->
+<canvas id="bg-canvas"></canvas>
+<canvas id="particle-canvas"></canvas>
+<canvas id="fw-canvas"></canvas>
+<div class="stars-wrap" id="stars-wrap"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="avatar-ring" id="avatar-ring">
+    <div class="ring-glow"></div>
+    <div class="ring-inner">
+      <svg class="avatar-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- BG -->
+        <circle cx="80" cy="80" r="80" fill="#2a0028"/>
+        <!-- Body -->
+        <ellipse cx="80" cy="148" rx="42" ry="28" fill="#C4748A"/>
+        <!-- Dress -->
+        <path d="M42 130 Q50 108 80 112 Q110 108 118 130 Q100 145 80 148 Q60 145 42 130Z" fill="#E8829A"/>
+        <!-- Neck -->
+        <rect x="72" y="100" width="16" height="16" rx="4" fill="#FBBFA0"/>
+        <!-- Head -->
+        <ellipse cx="80" cy="88" rx="28" ry="30" fill="#FBBFA0"/>
+        <!-- Hair back -->
+        <ellipse cx="80" cy="78" rx="30" ry="26" fill="#3D1A2A"/>
+        <!-- Hair front -->
+        <path d="M52 80 Q50 56 80 56 Q110 56 108 80 Q104 64 80 64 Q56 64 52 80Z" fill="#3D1A2A"/>
+        <!-- Hair flowing -->
+        <path d="M52 80 Q46 95 50 112" stroke="#3D1A2A" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M108 80 Q114 95 110 112" stroke="#3D1A2A" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <!-- Hair highlight -->
+        <path d="M64 62 Q72 58 78 60" stroke="#6B3050" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <ellipse cx="68" cy="88" rx="5.5" ry="6" fill="#fff"/>
+        <ellipse cx="92" cy="88" rx="5.5" ry="6" fill="#fff"/>
+        <circle cx="69" cy="89" r="3.5" fill="#3D1A2A"/>
+        <circle cx="93" cy="89" r="3.5" fill="#3D1A2A"/>
+        <circle cx="70.5" cy="87.5" r="1.2" fill="#fff"/>
+        <circle cx="94.5" cy="87.5" r="1.2" fill="#fff"/>
+        <!-- Lashes -->
+        <path d="M62 83 L60 80" stroke="#3D1A2A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M65 82 L64 79" stroke="#3D1A2A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M98 83 L100 80" stroke="#3D1A2A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M95 82 L96 79" stroke="#3D1A2A" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Eyebrows -->
+        <path d="M63 82 Q68 79 73 81" stroke="#3D1A2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M87 81 Q92 79 97 82" stroke="#3D1A2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="60" cy="95" rx="7" ry="4" fill="rgba(232,130,154,0.4)"/>
+        <ellipse cx="100" cy="95" rx="7" ry="4" fill="rgba(232,130,154,0.4)"/>
+        <!-- Nose -->
+        <path d="M78 93 Q80 96 82 93" stroke="#D4956A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Smile -->
+        <path d="M72 100 Q80 107 88 100" stroke="#C4647A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Flower in hair -->
+        <circle cx="58" cy="70" r="7" fill="#E8829A" opacity="0.9"/>
+        <circle cx="58" cy="70" r="3.5" fill="#FFD47A"/>
+        <ellipse cx="51" cy="68" rx="4" ry="3" fill="#E8829A" opacity="0.7"/>
+        <ellipse cx="65" cy="68" rx="4" ry="3" fill="#E8829A" opacity="0.7"/>
+        <ellipse cx="58" cy="63" rx="3" ry="4" fill="#E8829A" opacity="0.7"/>
+        <ellipse cx="58" cy="77" rx="3" ry="4" fill="#E8829A" opacity="0.7"/>
+        <!-- Stars -->
+        <text x="108" y="72" font-size="12" fill="#D4A843" opacity="0.9">✦</text>
+        <text x="40" y="68" font-size="9" fill="#C4A8E8" opacity="0.8">✦</text>
+        <text x="112" y="90" font-size="8" fill="#E8829A" opacity="0.8">✦</text>
+      </svg>
+    </div>
+  </div>
+
+  <p class="hero-tag">✦ June 15 ✦ A Special Day ✦</p>
+  <h1 class="hero-name">Oni Kawsar</h1>
+  <p class="hero-date">Happy Birthday 🌸</p>
+
+  <div class="badges">
+    <div class="badge">🌸 My friend</div>
+    <div class="badge">⚡ Fight buddy</div>
+    <div class="badge">💛 Always come back</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- ═══════════ FRIENDSHIP CARDS ═══════════ -->
+<section>
+  <p class="section-eyebrow">our story</p>
+  <div class="cards" id="cards-grid">
+    <div class="card">
+      <span class="card-emoji">🌱</span>
+      <div class="card-title">Since Childhood</div>
+      <div class="card-text">No interview, no application — we just ended up in. And somehow, stayed.</div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">⚡</span>
+      <div class="card-title">Epic Fights</div>
+      <div class="card-text">Very strong opinions. Zero chill. Classic.</div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🌙</span>
+      <div class="card-title">The Silences</div>
+      <div class="card-text">Days of not talking. Pretending we were fine.</div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">☀️</span>
+      <div class="card-title">Always Come Back</div>
+      <div class="card-text">Every single time. Some friendships don't know how to stay broken. Ours is one of them.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BIG QUOTE ═══════════ -->
+<div class="big-quote">
+  <p class="quote-text" id="main-quote">"I'd take a lots of fights with you over a peaceful timeframe with anyone else."</p>
+  <p class="quote-from">— YOUR STUBBORN CHILDHOOD FRIEND</p>
+</div>
+
+<!-- ═══════════ TIMELINE ═══════════ -->
+<section>
+  <p class="section-eyebrow">the journey</p>
+  <div class="timeline" id="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Chapter 1</div>
+      <div class="tl-title">We met 🌱</div>
+      <div class="tl-desc">And neither knew what they were getting into.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--peach);box-shadow:0 0 12px var(--peach)"></div>
+      <div class="tl-year">Chapter 2</div>
+      <div class="tl-title">The Wars ⚡</div>
+      <div class="tl-desc">TWO TIMES.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--lavender);box-shadow:0 0 12px var(--lavender)"></div>
+      <div class="tl-year">Chapter 3</div>
+      <div class="tl-title">Radio Silence 🌙</div>
+      <div class="tl-desc">Dramatic exits. Full silence. But never for long.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--rose);box-shadow:0 0 20px var(--rose),0 0 40px rgba(232,130,154,0.5);width:20px;height:20px;left:-33px;top:4px"></div>
+      <div class="tl-year">Today — June 15 🎂</div>
+      <div class="tl-title">Your Birthday!</div>
+      <div class="tl-desc">HAPPY BIRTHDAY MY FRIEND. 😄</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WISHES ═══════════ -->
+<section style="text-align:center">
+  <p class="section-eyebrow">birthday wishes</p>
+  <div class="orbs" id="orbs">
+    <div class="orb" style="color:var(--rose)">🌸 Joy always</div>
+    <div class="orb" style="color:var(--peach)">💪 Strength every day</div>
+    <div class="orb" style="color:var(--lavender)">✨ All your dreams</div>
+    <div class="orb" style="color:var(--gold)">🤝 Real people around you</div>
+    <div class="orb" style="color:var(--rose)">🌿 Peace of mind</div>
+    <div class="orb" style="color:var(--peach)">😂 Endless laughter</div>
+    <div class="orb" style="color:var(--lavender)">💛 Lovely Husband for you</div>
+    <div class="orb" style="color:var(--gold)">🎂 The best year yet</div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<div class="cta-wrap">
+  <button class="cta-btn" id="celebrate-btn">🎉 Celebrate!</button>
+</div>
+
+<footer>
+  &copy; Happy Birthday Oni 🌸
+</footer>
+
+<script>
+/* ─── STARS ─── */
+const starsWrap = document.getElementById('stars-wrap');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*2.5+0.5;
+  s.style.cssText=`
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    width:${sz}px;height:${sz}px;
+    background:${Math.random()>0.6?'#fff':Math.random()>0.5?'#F5A97F':'#C4A8E8'};
+    animation-duration:${2+Math.random()*4}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  starsWrap.appendChild(s);
+}
+
+/* ─── AURORA BG ─── */
+const bgCanvas=document.getElementById('bg-canvas');
+const bgCtx=bgCanvas.getContext('2d');
+let t=0;
+function resizeBg(){bgCanvas.width=window.innerWidth;bgCanvas.height=window.innerHeight}
+resizeBg();window.addEventListener('resize',resizeBg);
+function drawBg(){
+  const W=bgCanvas.width,H=bgCanvas.height;
+  bgCtx.clearRect(0,0,W,H);
+  const grd=bgCtx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.8);
+  grd.addColorStop(0,'#1a0018');
+  grd.addColorStop(1,'#0a0008');
+  bgCtx.fillStyle=grd;bgCtx.fillRect(0,0,W,H);
+  // Floating aurora blobs
+  const blobs=[
+    {x:W*0.2+Math.sin(t*0.3)*80,y:H*0.3+Math.cos(t*0.2)*60,r:280,c:'rgba(196,168,232,0.07)'},
+    {x:W*0.8+Math.cos(t*0.25)*100,y:H*0.4+Math.sin(t*0.35)*80,r:320,c:'rgba(232,130,154,0.06)'},
+    {x:W*0.5+Math.sin(t*0.4)*120,y:H*0.7+Math.cos(t*0.3)*70,r:260,c:'rgba(245,169,127,0.05)'},
+    {x:W*0.1+Math.cos(t*0.2)*60,y:H*0.8+Math.sin(t*0.5)*50,r:200,c:'rgba(212,168,67,0.05)'},
+  ];
+  blobs.forEach(b=>{
+    const g=bgCtx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+    g.addColorStop(0,b.c);g.addColorStop(1,'transparent');
+    bgCtx.fillStyle=g;bgCtx.fillRect(0,0,W,H);
+  });
+  t+=0.008;
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+/* ─── FLOATING PARTICLES ─── */
+const pCanvas=document.getElementById('particle-canvas');
+const pCtx=pCanvas.getContext('2d');
+function resizeP(){pCanvas.width=window.innerWidth;pCanvas.height=window.innerHeight}
+resizeP();window.addEventListener('resize',resizeP);
+const EMOJIS=['🌸','✨','💛','🌟','🎀','💕','⭐','🌺'];
+const particles=[];
+for(let i=0;i<28;i++){
+  particles.push({
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
+    vy:-(0.3+Math.random()*0.8),
+    vx:(Math.random()-0.5)*0.4,
+    size:12+Math.random()*18,
+    emoji:EMOJIS[Math.floor(Math.random()*EMOJIS.length)],
+    alpha:0.2+Math.random()*0.5,
+    phase:Math.random()*Math.PI*2
+  });
+}
+let pt=0;
+function drawParticles(){
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  pt+=0.02;
+  particles.forEach(p=>{
+    p.y+=p.vy;p.x+=p.vx+Math.sin(pt+p.phase)*0.3;
+    if(p.y<-40)p.y=pCanvas.height+20;
+    if(p.x<-40)p.x=pCanvas.width+10;
+    if(p.x>pCanvas.width+40)p.x=-10;
+    pCtx.globalAlpha=p.alpha*(0.7+0.3*Math.sin(pt*2+p.phase));
+    pCtx.font=`${p.size}px serif`;
+    pCtx.fillText(p.emoji,p.x,p.y);
+  });
+  pCtx.globalAlpha=1;
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ─── SCROLL REVEAL ─── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const delay=el.dataset.delay||0;
+      setTimeout(()=>el.classList.add('visible'),delay*120);
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.card').forEach((el,i)=>{el.dataset.delay=i;observer.observe(el)});
+document.querySelectorAll('.tl-item').forEach((el,i)=>{el.dataset.delay=i;observer.observe(el)});
+document.querySelectorAll('.orb').forEach((el,i)=>{el.dataset.delay=i;observer.observe(el)});
+observer.observe(document.getElementById('main-quote'));
+
+/* ─── FIREWORKS ─── */
+const fwCanvas=document.getElementById('fw-canvas');
+const fwCtx=fwCanvas.getContext('2d');
+function resizeFw(){fwCanvas.width=window.innerWidth;fwCanvas.height=window.innerHeight}
+resizeFw();window.addEventListener('resize',resizeFw);
+let fwParticles=[];
+let fwActive=false;
+function launchFirework(x,y){
+  const colors=['#E8829A','#F5A97F','#D4A843','#C4A8E8','#fff','#FAE0E8','#FFD47A'];
+  for(let i=0;i<80;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=2+Math.random()*7;
+    fwParticles.push({
+      x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      life:1,decay:0.012+Math.random()*0.018,
+      size:2+Math.random()*3,
+      gravity:0.08+Math.random()*0.05,
+      trail:[],
+    });
+  }
+}
+function animateFw(){
+  if(!fwActive)return;
+  fwCtx.fillStyle='rgba(10,0,8,0.18)';
+  fwCtx.fillRect(0,0,fwCanvas.width,fwCanvas.height);
+  fwParticles.forEach(p=>{
+    p.trail.push({x:p.x,y:p.y});
+    if(p.trail.length>5)p.trail.shift();
+    p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;
+    p.vx*=0.98;p.vy*=0.98;
+    p.life-=p.decay;
+    // Trail
+    p.trail.forEach((tr,i)=>{
+      fwCtx.globalAlpha=(i/p.trail.length)*p.life*0.4;
+      fwCtx.fillStyle=p.color;
+      fwCtx.beginPath();fwCtx.arc(tr.x,tr.y,p.size*0.5,0,Math.PI*2);fwCtx.fill();
+    });
+    // Particle
+    fwCtx.globalAlpha=p.life;
+    fwCtx.fillStyle=p.color;
+    fwCtx.beginPath();fwCtx.arc(p.x,p.y,p.size,0,Math.PI*2);fwCtx.fill();
+  });
+  fwCtx.globalAlpha=1;
+  fwParticles=fwParticles.filter(p=>p.life>0);
+  if(fwParticles.length>0)requestAnimationFrame(animateFw);
+  else{fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height);fwActive=false;}
+}
+function shootFireworks(){
+  fwActive=true;
+  const W=fwCanvas.width,H=fwCanvas.height;
+  const spots=[[W*0.2,H*0.3],[W*0.8,H*0.25],[W*0.5,H*0.2],[W*0.15,H*0.55],[W*0.85,H*0.5],[W*0.4,H*0.15],[W*0.7,H*0.4]];
+  spots.forEach((s,i)=>setTimeout(()=>launchFirework(s[0],s[1]),i*220));
+  animateFw();
+}
+
+/* ─── FLOATING HEARTS ─── */
+function spawnHearts(){
+  const hearts=['💛','💕','🌸','✨','💖','⭐'];
+  for(let i=0;i<14;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='heart-float';
+      h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+      h.style.cssText=`left:${10+Math.random()*80}%;bottom:${15+Math.random()*30}%;font-size:${18+Math.random()*22}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*0.5}s`;
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    },i*120);
+  }
+}
+
+/* ─── CELEBRATE BUTTON ─── */
+document.getElementById('celebrate-btn').addEventListener('click',function(){
+  shootFireworks();
+  spawnHearts();
+  this.textContent='🌸 Happy Birthday Oni! 🌸';
+  setTimeout(()=>{this.textContent='🎉 Celebrate!'},3500);
+});
+
+/* ─── AVATAR CLICK ─── */
+document.getElementById('avatar-ring').addEventListener('click',()=>{
+  spawnHearts();
+  const r=document.getElementById('avatar-ring');
+  r.style.transform='scale(1.15)';
+  setTimeout(()=>r.style.transform='',400);
+});
+
+/* ─── AUTO-LAUNCH ON BIRTHDAY ─── */
+const now=new Date();
+if(now.getMonth()===5&&now.getDate()===15){
+  setTimeout(()=>{shootFireworks();spawnHearts();},1800);
+}
+
+/* ─── MOUSE SPARKLE ─── */
+let lastSparkle=0;
+document.addEventListener('mousemove',e=>{
+  const now2=Date.now();
+  if(now2-lastSparkle<80)return;
+  lastSparkle=now2;
+  if(Math.random()>0.4)return;
+  const sp=document.createElement('div');
+  sp.className='heart-float';
+  const icons=['✦','✨','·','*'];
+  sp.textContent=icons[Math.floor(Math.random()*icons.length)];
+  sp.style.cssText=`left:${e.clientX-10}px;top:${e.clientY-10}px;bottom:auto;font-size:${10+Math.random()*14}px;color:${Math.random()>0.5?'var(--rose)':'var(--gold)'};animation-duration:1.2s`;
+  document.body.appendChild(sp);
+  setTimeout(()=>sp.remove(),2000);
+});
+</script>
+</body>
+</html>

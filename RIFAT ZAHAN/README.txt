@@ -1,0 +1,1 @@
+Put your photos in images/photo1.jpg through photo15.jpg. Optional music: music/song.mp3. Open index.html.

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Diba ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#08050a;color:#fff;font-family:Poppins,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+canvas{position:fixed;inset:0;z-index:20;pointer-events:none}
+.screen{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:28px;
+}
+#intro{background:radial-gradient(circle at 50% 45%,#40122e 0,#160914 42%,#08050a 75%)}
+.glow{position:absolute;width:55vw;height:55vw;border-radius:50%;background:#c51b6d;filter:blur(120px);opacity:.12}
+.intro-content{text-align:center;max-width:800px;position:relative;z-index:3}
+.eyebrow{letter-spacing:6px;text-transform:uppercase;font-size:11px;color:#e9a7c7;margin-bottom:24px}
+h1,h2{font-family:"DM Serif Display",serif;font-weight:400}
+.intro-title{font-size:clamp(54px,12vw,120px);line-height:.92}
+.intro-title span{display:block;color:#ef9bc2}
+.intro-sub{margin:26px auto 36px;max-width:580px;color:#d5c4ce;font-weight:300;line-height:1.8}
+.btn{
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);
+  color:#fff;padding:14px 25px;border-radius:999px;cursor:pointer;
+  font:500 13px Poppins;backdrop-filter:blur(10px);transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:3px;color:#9e8d98}
+
+.hidden{display:none!important}
+#main{background:linear-gradient(#09050a,#120710 50%,#09050a);display:block;padding:0}
+section{min-height:100svh;padding:100px 7vw;display:flex;align-items:center;justify-content:center;position:relative}
+.wrap{width:min(1100px,100%);margin:auto}
+.center{text-align:center}
+
+.reveal{text-align:center}
+.big-date{font-size:clamp(70px,15vw,180px);font-family:"DM Serif Display";line-height:.8;color:#f1a2c6;opacity:.95}
+.reveal h2{font-size:clamp(42px,7vw,78px);margin-top:25px}
+.reveal p{margin:25px auto;max-width:650px;color:#cbbbc4;line-height:1.9}
+
+.section-title{font-size:clamp(40px,7vw,75px);margin-bottom:16px}
+.section-copy{color:#bfaeb8;line-height:1.9;max-width:650px}
+
+.letter{
+  max-width:760px;margin:auto;padding:clamp(28px,6vw,65px);
+  border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);
+  border-radius:28px;box-shadow:0 30px 100px rgba(0,0,0,.3);
+}
+.letter p{color:#d9cbd2;line-height:2;font-size:15px;margin-top:20px}
+.signature{font-family:"DM Serif Display";font-size:32px;color:#f0a3c6;margin-top:30px}
+
+.gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:45px
+}
+.photo{
+ aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#171017;
+ position:relative;transform:translateY(20px);opacity:0;transition:.8s;
+}
+.photo.show{transform:none;opacity:1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:1s}
+.photo:hover img{transform:scale(1.06)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.5));pointer-events:none}
+
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:45px}
+.memory{
+ padding:28px;border-radius:20px;background:rgba(255,255,255,.035);
+ border:1px solid rgba(255,255,255,.09);min-height:150px;
+}
+.memory b{color:#f0a3c6;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.memory p{color:#d3c4cc;line-height:1.8;margin-top:13px}
+
+.promise{background:radial-gradient(circle at center,#351126,#0a060b 65%)}
+.promise-card{text-align:center}
+.promise-card .heart{font-size:55px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.promise h2{font-size:clamp(45px,8vw,90px);margin:22px 0}
+.promise p{color:#cdbdc6;line-height:1.9;max-width:650px;margin:auto}
+
+.surprise{
+ text-align:center;padding:40px;border:1px solid rgba(240,163,198,.2);
+ border-radius:28px;background:rgba(255,255,255,.025)
+}
+.surprise h2{font-size:clamp(42px,7vw,70px)}
+.surprise p{color:#bfaeb8;margin:20px auto 30px;max-width:600px;line-height:1.8}
+#gift{margin-top:20px;display:none}
+.gift-box{font-size:75px;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+
+footer{text-align:center;padding:35px 20px;color:#776873;font-size:11px;letter-spacing:1px}
+
+#music{
+ position:fixed;right:18px;bottom:18px;z-index:100;width:48px;height:48px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.2);background:rgba(15,8,14,.75);color:white;cursor:pointer;
+ backdrop-filter:blur(10px)
+}
+
+@media(max-width:700px){
+ section{padding:80px 20px}
+ .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+ .gallery .photo:nth-child(3n){grid-column:span 2;aspect-ratio:16/10}
+ .memory-grid{grid-template-columns:1fr}
+ .letter{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+
+<div id="intro" class="screen">
+  <div class="glow"></div>
+  <div class="intro-content">
+    <div class="eyebrow">A little something from Rafi</div>
+    <div class="intro-title">For <span>Diba</span></div>
+    <p class="intro-sub">Tonight, I couldn't bring the cake to you. So I made a little world for you instead. ❤️</p>
+    <button class="btn" onclick="startExperience()">Open your birthday surprise</button>
+  </div>
+  <div class="scroll">26 SEPTEMBER • WAIT FOR 12</div>
+</div>
+
+<main id="main" class="hidden">
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">27 • SEPTEMBER</div>
+    <div class="big-date">21?</div>
+    <h2>Happy Birthday, Diba.</h2>
+    <p>
+      Another year of you. Another year that I'm lucky enough to know you,
+      love you, annoy you, miss you, and make memories with you.
+    </p>
+    <button class="btn" onclick="document.getElementById('letter').scrollIntoView()">Keep going ↓</button>
+  </div>
+</section>
+
+<section id="letter">
+ <div class="wrap">
+  <div class="letter">
+   <div class="eyebrow">A letter I wanted you to read at midnight</div>
+   <h2 class="section-title">My Diba,</h2>
+   <p>
+    শুভ জন্মদিন সেই মেয়েটাকে, যে শুধু পাশে থাকলেই একটা সাধারণ দিনকেও special করে দিতে পারে।
+   </p>
+   <p>
+   আজ রাতে যদি তোমার পাশে থাকতে পারতাম, তাহলে হয়তো তোমার cake-এর প্রথম piece-টা চুরি করে খেতাম, নিজের হাতে তোমাকে gift দিতাম, আর তুমি gift খুলে কীভাবে react করছো সেটা চুপচাপ দেখতাম।
+
+আমি জানি, দূরত্বের কারণে আজকের রাতটা একটু অন্যরকম। তোমার পাশে থাকতে না পারাটা আমারও খারাপ লাগছে। কিন্তু এই দূরত্ব তোমার প্রতি আমার গুরুত্বটুকু একটুও কমাতে পারেনি।
+   </p>
+   <p>
+    বরং এটা আমাকে আরও বেশি বুঝিয়েছে, তোমার সাথে আবার যখন একসাথে থাকব, তখন সেই ছোট ছোট মুহূর্তগুলো কতটা উপভোগ করতে চাই। তোমার সাথে বসে কথা বলা, একসাথে হাসা, তোমাকে বিরক্ত করা, তোমার অভিমান ভাঙানো, আর তোমার পাশে চুপচাপ বসে থাকাও।
+
+তাই আজ রাতে, আমি তোমার থেকে অনেক দূরে থাকলেও, চাই তুমি যেন ভালোবাসাটা অনুভব করতে পারো।
+   </p>
+   <p>
+   অনেক হাসবে। অনেক আনন্দ করবে। আর একটা কথা মনে রাখবে, আজ রাতে পৃথিবীর কোথাও একজন মানুষ তোমার কথা একটু বেশি করে ভাবছে। ❤️
+
+শুভ জন্মদিন, আমার Diba।
+
+ভালো থেকো, হাসতে থেকো, আর এমনই থেকো।
+*কারণ তোমাকে এমনভাবেই আমার সবচেয়ে বেশি ভালো লাগে। ❤️ *.
+   </p>
+   <div class="signature">Always, Rafi ❤️</div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+   <div class="center">
+    <div class="eyebrow">Our little gallery</div>
+    <h2 class="section-title">Moments I keep.</h2>
+    <p class="section-copy" style="margin:auto">.</p>
+   </div>
+   <div class="gallery">
+    <div class="photo"><img src="images/photo1.jpeg" alt="Memory 1"></div>
+    <div class="photo"><img src="images/photo2.jpeg" alt="Memory 2"></div>
+    <div class="photo"><img src="images/photo3.jpeg" alt="Memory 3"></div>
+    <div class="photo"><img src="images/photo4.jpeg" alt="Memory 4"></div>
+    <div class="photo"><img src="images/photo5.jpeg" alt="Memory 5"></div>
+    <div class="photo"><img src="images/photo6.jpeg" alt="Memory 6"></div>
+    <div class="photo"><img src="images/photo7.jpeg" alt="Memory 7"></div>
+    <div class="photo"><img src="images/photo8.jpeg" alt="Memory 8"></div>
+    <div class="photo"><img src="images/photo9.jpeg" alt="Memory 9"></div>
+    <div class="photo"><img src="images/photo10.jpeg" alt="Memory 10"></div>
+    <div class="photo"><img src="images/photo11.jpeg" alt="Memory 11"></div>
+    <div class="photo"><img src="images/photo12.jpeg" alt="Memory 12"></div>
+   </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="center">
+   <div class="eyebrow">Things I never want to forget</div>
+   <h2 class="section-title">A few little things.</h2>
+  </div>
+  <div class="memory-grid">
+   <div class="memory"><b>01 • Your smile</b><p>Somehow it still has the ability to turn a bad day around.</p></div>
+   <div class="memory"><b>02 • Your presence</b><p>Even a simple conversation with you can become my favorite part of the day.</p></div>
+   <div class="memory"><b>03 • Our chaos</b><p>The random jokes, silly arguments, and little moments are memories too.</p></div>
+   <div class="memory"><b>04 • The future</b><p>There are still so many places to go, foods to try, photos to take, and birthdays to celebrate.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="promise">
+ <div class="wrap promise-card">
+   <div class="heart">❤️</div>
+   <div class="eyebrow">One promise</div>
+   <h2>Distance is temporary.</h2>
+   <p>
+     Until I can be there beside you, let this little website be a reminder:
+     you are thought of, you are missed, and you are loved.
+   </p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="surprise">
+   <div class="eyebrow">This isn't your real gift...</div>
+   <h2>There's still something waiting.</h2>
+   <p>
+     The cake, chocolate and gift are not going anywhere.
+     When you come back, we're doing this properly. 🎂🍫🎁
+   </p>
+   <button class="btn" onclick="openGift()">Open the final surprise</button>
+   <div id="gift">
+     <div class="gift-box">🎁</div>
+     <h2 style="font-size:38px;margin-top:15px">Your biggest gift is a day with me. ❤️</h2>
+     <p style="margin-top:12px">Until then, keep this little piece of us.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>Made with love by MD RAFI KHAN • For RIFAT ZAHAN DIBA • 27 September ❤️</footer>
+</main>
+
+<button id="music" onclick="toggleMusic()">♫</button>
+<audio id="song" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const intro=document.getElementById('intro');
+const main=document.getElementById('main');
+const song=document.getElementById('song');
+const canvas=document.getElementById('fx');
+const ctx=canvas.getContext('2d');
+let particles=[],running=false;
+
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+addEventListener('resize',resize); resize();
+
+function startExperience(){
+  intro.style.display='none';
+  main.classList.remove('hidden');
+  burst();
+  song.play().catch(()=>{});
+  document.querySelectorAll('.photo').forEach((p,i)=>setTimeout(()=>p.classList.add('show'),i*90));
+  window.scrollTo(0,0);
+}
+function toggleMusic(){
+ if(song.paused){song.play().catch(()=>{});document.getElementById('music').textContent='♫'}
+ else{song.pause();document.getElementById('music').textContent='🔇'}
+}
+function openGift(){
+ document.getElementById('gift').style.display='block';
+ burst(120);
+}
+function burst(count=80){
+ for(let i=0;i<count;i++){
+   particles.push({
+    x:innerWidth/2,y:innerHeight*.45,
+    vx:(Math.random()-.5)*10,vy:(Math.random()-.8)*10,
+    life:60+Math.random()*80,size:2+Math.random()*5,
+    char:Math.random()>.35?'❤':'✦'
+   });
+ }
+ if(!running){running=true;animate()}
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/100);
+   ctx.font=p.size*4+'px serif';
+   ctx.fillText(p.char,p.x,p.y);
+ });
+ ctx.globalAlpha=1;
+ if(particles.length)requestAnimationFrame(animate);else running=false;
+}
+</script>
+</body>
+</html>
